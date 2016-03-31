@@ -1,5 +1,5 @@
 
-### This page is under under contract ......
+### This page is under contract ......
 
 For develop the Dapp, It needs to setup a private blockchain with multi-nodes, so that we can test smart contracts as per tutorials.
 There is 2 way for setup, one for NCCU_CS which is only working in NCCU and the other one is the Azure node of NCCU_Azure for out of NCCU use.
