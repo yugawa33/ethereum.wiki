@@ -26,29 +26,19 @@ It needs to install the **Ethereum client** and **Ethereum Wallet**. You can fin
 
 - Network Identity: **971971**
 - All parameters same as Frontier except:
-  - genesis.json (given below);
-  - Initial Account Nonce (`IAN`) is 2^20 (instead of 0 in all previous networks).
-    - All accounts in the state trie have nonce >= `IAN`.
-    - Whenever an account is inserted into the state trie it is initialised with nonce = `IAN`.
-- Genesis block hash: `0cd786a2425d16f152c658316c423e6ce1181e15c3295826d7c9904cba9ce303`
-- Genesis state root: `f3f4696bbf3b3b07775128eb7a3763279a394e382130f27c21e70233e04946a9`
+  - nccugenesis.json (given below);
+- Genesis block hash: `ee3898a932f04edff6de8b1b0eff3606b10f29e5bb2bb72a82e133b9fdae7194`
+- Genesis head: `0x041eb9da8844a2d8b9b324d152d57cae91d15e907e1acab7d95d96414a64d50d`
 
 ### Seed Nodes
-- `enode://e58d5e26b3b630496ec640f2530f3e7fa8a8c7dfe79d9e9c4aac80e3730132b869c852d3125204ab35bb1b1951f6f2d40996c1034fd8c5a69b383ee337f02ddc@92.51.165.126:30303`
+- `enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333`
 
 ### Details for NCCU_Azure
 
 - Network Identity: **104971**
-- All parameters same as Frontier except:
-  - genesis.json (given below);
-  - Initial Account Nonce (`IAN`) is 2^20 (instead of 0 in all previous networks).
-    - All accounts in the state trie have nonce >= `IAN`.
-    - Whenever an account is inserted into the state trie it is initialised with nonce = `IAN`.
-- Genesis block hash: `0cd786a2425d16f152c658316c423e6ce1181e15c3295826d7c9904cba9ce303`
-- Genesis state root: `f3f4696bbf3b3b07775128eb7a3763279a394e382130f27c21e70233e04946a9`
 
 ### Seed Nodes
-- `enode://e58d5e26b3b630496ec640f2530f3e7fa8a8c7dfe79d9e9c4aac80e3730132b869c852d3125204ab35bb1b1951f6f2d40996c1034fd8c5a69b383ee337f02ddc@92.51.165.126:30303`
+- 
 
 ### Chain Specification (ECS)
 
@@ -71,14 +61,17 @@ It needs to install the **Ethereum client** and **Ethereum Wallet**. You can fin
 		"networkID" : "0x2"
 	},
 	"genesis": {
-		"nonce": "0x00006d6f7264656e",
-		"difficulty": "0x20000",
-		"mixHash": "0x00000000000000000000000000000000000000647572616c65787365646c6578",
-		"author": "0x0000000000000000000000000000000000000000",
-		"timestamp": "0x00",
-		"parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-		"extraData": "0x",
-		"gasLimit": "0x2fefd8"
+{
+  "nonce": "0x0000000000000042",
+  "difficulty": "0x020000",
+  "mixhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "timestamp": "0x00",
+  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "extraData": "NCCU Private Ethereum Genesis Block",
+  "gasLimit": "0x4c4b40"
+}
+
 	},
 	"nodes": [
 		"enode://b1217cbaa440e35ed471157123fe468e19e8b5ad5bedb4b1fdbcbdab6fb2f5ed3e95dd9c24a22a79fdb2352204cea207df27d92bfd21bfd41545e8b16f637499@104.44.138.37:30303"
