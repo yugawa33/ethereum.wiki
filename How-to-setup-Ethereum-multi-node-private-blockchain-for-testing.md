@@ -1,47 +1,40 @@
-Welcome to the ethereum wiki!
 
-Morden is the first Ethereum alternative testnet. It is expected to continue throughout the Frontier and Homestead era.
+For develop the Dapp, It needs to setup a private blockchain with multi-nodes, so that we can test smart contracts as per tutorials.
+There is 2 way for setup, one for NCCU_CS which is only working in NCCU and the other one is the Azure node of NCCU_Azure for out of NCCU use.
 
 ### Usage
 
-#### TurboEthereum (C++)
 
-This is supported natively on 0.9.93 and above. Pass the `--morden` argument in when starting any of the clients. e.g.:
-
-```
-> eth --morden
-```
-
-Or, for AlethZero
-
-```
-> alethzero --morden
-```
-
-#### PyEthApp (Python client)
-
-PyEthApp supports the morden network from v1.0.5 onwards:
-
-```
-> pyethapp --profile morden run
-```
-
-#### geth (Go client)
+#### geth (Go client) for first process
 
 ```
 > geth --testnet
 ```
 
-#### Parity
+#### geth (Go client) for secend or more process
 
 ```
-> parity --chain=morden
+> geth attach
 ```
 
 
-### Details
+### Details for NCCU_CS
 
-- Network Identity: **2**
+- Network Identity: **971971**
+- All parameters same as Frontier except:
+  - genesis.json (given below);
+  - Initial Account Nonce (`IAN`) is 2^20 (instead of 0 in all previous networks).
+    - All accounts in the state trie have nonce >= `IAN`.
+    - Whenever an account is inserted into the state trie it is initialised with nonce = `IAN`.
+- Genesis block hash: `0cd786a2425d16f152c658316c423e6ce1181e15c3295826d7c9904cba9ce303`
+- Genesis state root: `f3f4696bbf3b3b07775128eb7a3763279a394e382130f27c21e70233e04946a9`
+
+### Seed Nodes
+- `enode://e58d5e26b3b630496ec640f2530f3e7fa8a8c7dfe79d9e9c4aac80e3730132b869c852d3125204ab35bb1b1951f6f2d40996c1034fd8c5a69b383ee337f02ddc@92.51.165.126:30303`
+
+### Details for NCCU_Azure
+
+- Network Identity: **104971**
 - All parameters same as Frontier except:
   - genesis.json (given below);
   - Initial Account Nonce (`IAN`) is 2^20 (instead of 0 in all previous networks).
