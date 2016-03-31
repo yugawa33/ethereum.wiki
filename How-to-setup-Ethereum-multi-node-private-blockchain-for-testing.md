@@ -2,8 +2,10 @@
 For develop the Dapp, It needs to setup a private blockchain with multi-nodes, so that we can test smart contracts as per tutorials.
 There is 2 way for setup, one for NCCU_CS which is only working in NCCU and the other one is the Azure node of NCCU_Azure for out of NCCU use.
 
-### Usage
+### Install
+It needs to install the Ethereum client and Ethereum Wallet. You can find the install guide here http://www.ethdocs.org/en/latest/ethereum-clients/choosing-a-client.html#installing-a-client
 
+### Usage
 
 #### geth (Go client) for first process
 
