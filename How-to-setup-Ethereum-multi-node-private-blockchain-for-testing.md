@@ -1,14 +1,12 @@
 
-### This page is under contract ......
-
 Welcome to the NCCUCoin LAB on Ethereum network.
 
 For develop the DApp on Ethereum, It needs to setup a private blockchain with multi-nodes, so that we can test smart contracts as per tutorials.
 
 There are only 3 Steps for us to play:
 * 	Step 1) Install **Ethereum client** and **Ethereum Wallet(Optional)**.
-* 	Step 2) Create a new <datadir> folder in your system and deploy the [ncuinitGenesys.json] and [static-nodes.json] files.
-* 	Step 3) Launch the geth client and mine some NCCUCoin.
+* 	Step 2) Create a new <datadir> folder in your system and deploy the [nccugenesis.json] and [static-nodes.json] files.
+* 	Step 3) Launch the geth client [geth_nccu_cs.sh] and mine some NCCUCoin.
 
 ### Step 1 Install
 It needs to install the **Ethereum client** and **Ethereum Wallet**. You can find the install guide as [Ethereum docs](http://www.ethdocs.org/en/latest/ethereum-clients/choosing-a-client.html#installing-a-client). 
@@ -39,13 +37,13 @@ After launch the first instance of geth, You can also launch the second or more 
 
 
 ### Step 2 Setup
-Create a new <datadir> folder in your system and deploy the nccuinitGenesys.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
+Create a new <datadir> folder in your system and deploy the nccugenesis.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
 
 ### Step 3 Launch
-As the nccu-private-blockchain.sh
+As the geth_nccu_cs.sh
 
 ```
- geth --networkid <any number for your private network> --datadir <your datadir folder>
+geth --maxpeers 25 --genesis nccugenesis.json --networkid 104971 --port 33333 --rpc --rpccorsdomain "*" --datadir "<your datadir>"
 ```
 
 After launch the first geth, please launch the secend geth as console mode to create new account and mine some NCCUCoin.
@@ -56,7 +54,7 @@ After launch the first geth, please launch the secend geth as console mode to cr
 Creates a new account and prints the address. [Manage your accounts](https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts)
 On the console, use:
 ```
-> personal.newAccount("passphrase")
+> personal.newAccount("<your password for this account>")
 ```
 
 Once your geth instance begin to 
@@ -73,7 +71,9 @@ I0809 03:34:56.919808 2868 chain_manager.go:662] imported 1 block(s) (0 queued 0
 - Genesis head: `0x041eb9da8844a2d8b9b324d152d57cae91d15e907e1acab7d95d96414a64d50d`
 
 ### Seed Nodes
-- `enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333`
+-"enode://115ebeacc211ff1007f3da0df5083c42b4ad763bbbbf90ece462ec596c336bd6b6edf753aae6f0287c93536d585ad01c71bb740c3e76b1b9e2c5c85631cad7e6@140.119.163.71:303033"
+-"enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333"
+-"enode://c0721fea224c2e6018ba75bc57463f4c07e6e33e663adb0efae901dde9f90a8d63b97c37b889cd5d2d3b04e3188bb1510aeb0e5e579c864a4c9f339901113868@140.119.163.70:33333"
 
 ```nccuinitGenesys.json
 {
@@ -90,9 +90,9 @@ I0809 03:34:56.919808 2868 chain_manager.go:662] imported 1 block(s) (0 queued 0
 
 ```static-nodes.json
 [
-"enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333"
+"enode://115ebeacc211ff1007f3da0df5083c42b4ad763bbbbf90ece462ec596c336bd6b6edf753aae6f0287c93536d585ad01c71bb740c3e76b1b9e2c5c85631cad7e6@140.119.163.71:303033"
 ,"enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333"
-,"enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333"
+,"enode://c0721fea224c2e6018ba75bc57463f4c07e6e33e663adb0efae901dde9f90a8d63b97c37b889cd5d2d3b04e3188bb1510aeb0e5e579c864a4c9f339901113868@140.119.163.70:33333"
 ]
 ```
 
