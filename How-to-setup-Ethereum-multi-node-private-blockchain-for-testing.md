@@ -19,56 +19,50 @@ More information about as [Command Line Options](https://github.com/ethereum/go-
 You can run the geth instance as the scipt below:
 
 ```
-$ geth --networkid <any number for your private network> --datadir <your datadir folder>
+ geth --networkid <any number for your private network> --datadir <your datadir folder>
 ```
 
 Or connect to real Ethereum network
 ```
-$ geth 
+ geth 
 ```
 
 Or connect to test Ethereum network
 ```
-$ geth --testnet
+ geth --testnet
 ```
 
 After launch the first instance of geth, You can also launch the secend or more geth instance as console mode. with this ocnsole mode you can trigger the mine process or creat new account.
 ```
-$ geth attach
+ geth attach
 ```
 
 
 ### Step 2 Setup
-Create a new <datadir> folder in your system and deploy the [nccuinitGenesys.json](on the folder you launch geth) and [static-nodes.json](on <datadir>) files.
+Create a new <datadir> folder in your system and deploy the nccuinitGenesys.json(on the folder you launch geth) and static-nodes.json(on <datadir>) files.
 
 ### Step 3 Launch
 As the nccu-private-blockchain.sh
 
 ```
-$ geth --networkid <any number for your private network> --datadir <your datadir folder>
+ geth --networkid <any number for your private network> --datadir <your datadir folder>
 ```
 
 After launch the first geth, please launch the secend geth as console mode to create new account and mine some NCCUCoin.
 ```
-$ geth attach
+ geth attach
 ```
 
+Creates a new account and prints the address. [Manage your accounts](https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts)
+On the console, use:
 ```
-> account create
-```
-
-#### geth (Go client) for first process
-
-```
-> geth --testnet
+> personal.newAccount("passphrase")
 ```
 
-#### geth (Go client) for secend or more process
-
+Once your geth instance begin to 
 ```
-> geth attach
+I0809 03:34:56.919808 2868 chain_manager.go:662] imported 1 block(s) (0 queued 0 ignored) including 0 txs in 2.900846ms. #56239 [29ecd51d / 29ecd51d]
 ```
-
 
 ### Details for NCCUCoin private chain network
 
@@ -104,7 +98,8 @@ $ geth attach
 
 ### Getting NCCUCoin Ether
 Start the miner you and while you [mined](https://github.com/ethereum/go-ethereum/wiki/Mining) some block, You can get some NCCUCoin Ether.
-Under the geth console command,
+
+On the console, use:,
 ```
 >miner.start(8)
 ```
