@@ -6,9 +6,9 @@ Welcome to the NCCUCoin LAB on Ethereum network.
 For develop the DApp on Ethereum, It needs to setup a private blockchain with multi-nodes, so that we can test smart contracts as per tutorials.
 
 There are only 3 Steps for us to play:
-	Step 1) Install **Ethereum client** and **Ethereum Wallet(Optional)**.
-	Step 2) Create a new <datadir> folder in your system and deploy the [ncuinitGenesys.json] and [static-nodes.json] files.
-	Step 3) Launch the geth client and mine some NCCUCoin.
+* 	Step 1) Install **Ethereum client** and **Ethereum Wallet(Optional)**.
+* 	Step 2) Create a new <datadir> folder in your system and deploy the [ncuinitGenesys.json] and [static-nodes.json] files.
+* 	Step 3) Launch the geth client and mine some NCCUCoin.
 
 ### Step 1 Install
 It needs to install the **Ethereum client** and **Ethereum Wallet**. You can find the install guide as [Ethereum docs](http://www.ethdocs.org/en/latest/ethereum-clients/choosing-a-client.html#installing-a-client). 
