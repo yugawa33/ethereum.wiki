@@ -14,7 +14,7 @@ There are only 3 Steps for us to play:
 It needs to install the **Ethereum client** and **Ethereum Wallet**. You can find the install guide as [Ethereum docs](http://www.ethdocs.org/en/latest/ethereum-clients/choosing-a-client.html#installing-a-client). 
 For the type of Ethereum client I select the go-ethereum client.
 
-After install the Ethereum client, If you just want to run your private chain as yourself and not to connect to other node. 
+After install the Ethereum client, If you just want to launch your private chain as yourself and not to connect to other node. 
 More information about as [Command Line Options](https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options).
 You can run the geth instance as the scipt below:
 
@@ -112,3 +112,6 @@ And stop the miner
 ```
 >miner.stop()
 ```
+
+Enjoy and have fun.
+Yogawa33
