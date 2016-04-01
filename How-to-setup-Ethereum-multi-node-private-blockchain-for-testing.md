@@ -40,7 +40,7 @@ After launch the first instance of geth, You can also launch the second or more 
 Create a new <datadir> folder in your system and deploy the nccugenesis.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
 
 ### Step 3 Launch
-As the geth_nccu_cs.sh
+As the geth_nccu_cs.sh, remember change --datadir "<your datadir>"
 
 ```
 geth --maxpeers 25 --genesis nccugenesis.json --networkid 104971 --port 33333 --rpc --rpccorsdomain "*" --datadir "<your datadir>"
