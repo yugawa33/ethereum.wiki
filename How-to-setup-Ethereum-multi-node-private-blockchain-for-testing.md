@@ -57,9 +57,9 @@ On the console, use:
 > personal.newAccount("<your password for this account>")
 ```
 
-Once your geth instance begin to 
+Once your geth instance start to synchronisation, you do all things right.
 ```
-I0809 03:34:56.919808 2868 chain_manager.go:662] imported 1 block(s) (0 queued 0 ignored) including 0 txs in 2.900846ms. #56239 [29ecd51d / 29ecd51d]
+I0401 12:43:12.738071   10636 downloader.go:288] Block synchronisation started
 ```
 
 ### Details for NCCUCoin private chain network
