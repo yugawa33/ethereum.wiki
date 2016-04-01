@@ -19,7 +19,7 @@ More information about as [Command Line Options](https://github.com/ethereum/go-
 You can run the geth instance as the scipt below:
 
 ```
- geth --networkid <any number for your private network> --datadir <your datadir folder>
+ geth --networkid <any number for your private network> --datadir "<your datadir folder>"
 ```
 
 Or connect to real Ethereum network
@@ -32,14 +32,14 @@ Or connect to test Ethereum network
  geth --testnet
 ```
 
-After launch the first instance of geth, You can also launch the secend or more geth instance as console mode. with this ocnsole mode you can trigger the mine process or creat new account.
+After launch the first instance of geth, You can also launch the second or more geth instance as console mode. with this ocnsole mode you can trigger the mine process or creat new account.
 ```
  geth attach
 ```
 
 
 ### Step 2 Setup
-Create a new <datadir> folder in your system and deploy the nccuinitGenesys.json(on the folder you launch geth) and static-nodes.json(on <datadir>) files.
+Create a new <datadir> folder in your system and deploy the nccuinitGenesys.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
 
 ### Step 3 Launch
 As the nccu-private-blockchain.sh
