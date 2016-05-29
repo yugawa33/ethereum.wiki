@@ -37,10 +37,14 @@ contract SimpleStorage {
 	function get() constant returns (uint retVal) {
 		return storedData;
 		}
+	function kill()	{ 
+                if (msg.sender == creator)
+                suicide(creator);  // kills this contract and sends remaining funds back to creator
+                }
 }
 ```
 
-You just start the **Ethereum Wallet** and execute the [Deploy New Contract] under the [Contracts] function, and copy SimpleStorage code above and past to [SOLIDITY CONTRACT SOURCE CODE] editor area. After past the code, pick up the contract under the [SELECT CONTRACT TO DEPLOY] function.
+You just start the **Ethereum Wallet** and execute the [Deploy New Contract] under the [Contracts] function, and copy SimpleStorage code above and past to [SOLIDITY CONTRACT SOURCE CODE] editor area. After past the code, pick up the contract under the [SELECT CONTRACT TO DEPLOY] function. Remember always add the function kill{} in your contract, it will allow only creator to kill this contract and sends remaining funds back to creator.
 
 ![image](https://github.com/yugawa33/ethereum/blob/master/Wallet_01.PNG)
 ![image](https://github.com/yugawa33/ethereum/blob/master/Wallet_02.PNG)
@@ -57,7 +61,7 @@ You must key in the password of the account which you want to deploy.
 Great! In the [LATEST TRANSACTIONS] of **Ethereum Wallet**, You will see your new born Smart Contract is ready for someone to confirm it (miner/deploy). Since we run the **Ethereum client** on private chain, there is no one miner will confir the transactions on this chain. So please start your miner to confirm this transaction (deploy the contract).
 ![image](https://github.com/yugawa33/ethereum/blob/master/Deploy_03.PNG)
 
-After launch the first geth, please launch the secend geth as console mode to execute the miner function.
+After launch the first geth, please launch the second geth as console mode to execute the miner function.
 ```
  geth attach
 ```
@@ -75,8 +79,8 @@ Now you can find the new Smart Contract display on the [Contracts] of the **Ethe
 ![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_01.PNG)
 ![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_02.PNG)
 
-Because this transaction set a new value to the SimpleStorage Contract, it also need a miner to verify this transaction. After stop the miner, You can find the value of SimpleStorage contrat is chagne as below.
+Because this transaction set a new value to the SimpleStorage Contract, it also need a miner to verify this transaction. After stop the miner, You can find the value of SimpleStorage contract is change as below. There is [copy address] can copy the account of this Smart Contract. And the 
 ![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_03.PNG)
 
-Enjoy and have fun.
+Enjoy the code and have fun.
 Yogawa33 2016/05/29
