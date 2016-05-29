@@ -29,6 +29,8 @@ Or you can just use **Ethereum Wallet** to Coding/Compile/Deploy/Interact with y
 
 Create a new <datadir> folder in your system and deploy the nccugenesis.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
 
+![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_01.PNG)
+
 ### Step 3 Launch
 As the geth_nccu_cs.sh, remember change --datadir "<your datadir>"
 
