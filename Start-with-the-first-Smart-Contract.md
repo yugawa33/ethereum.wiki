@@ -2,7 +2,7 @@
 Congratulations for you initial your private node of Ethereum network.
 Now let's start with the first Smart Contract.
 
-Before we start, there are many resources you can refrence below:
+Before we start, there are many resources you can reference below:
 
 * 	[Your first citizen: the greeter](https://github.com/ethereum/go-ethereum/wiki/Contract-Tutorial)
 * 	[Writing a contract](https://ethereum.gitbooks.io/frontier-guide/content/writing_contract.html)
@@ -15,92 +15,68 @@ There are only 3 Steps for us to play:
 
 * 	Step 1) Install **Ethereum client** and **Ethereum Wallet**, Of course you need to start the node (run the geth and wallet).
 * 	Step 2) Code the Smart Contract and Compile/Deploy to your network.
-* 	Step 3) Verify your Smart Contract.
+* 	Step 3) Interact with your Smart Contract.
 
 
 ### Step 1 Install
 It needs to install the **Ethereum client** and **Ethereum Wallet**. You can find the install guide as [Ethereum docs](https://github.com/yugawa33/ethereum/wiki/How-to-setup-Ethereum-multi-node-private-blockchain-for-testing). 
-For the type of Ethereum client I select the go-ethereum client.
-
+For the type of Ethereum client I select the go-ethereum client. If you just want to learn how to coding Smart Contract, I suggest you run the **Ethereum client** on your private chain with the shorter response time. Remember to create new account with **Ethereum client** if there is no account.
 
 ### Step 2 Coding/Compile/Deploy
+I just use **Sublime** to Coding (or any editor you like) and **Ethereum Wallet** to Compile/Deploy/Interact with my first Smart Contract. If you prefer to type script with console mode, there is the console mode to deploy your Smart Contract resources you can reference above.
+
 Now there is the integration of Solidity and the Smart Contracts that work with Ethereum blockchains into Visual Studio 2015 Community, Professional, or Enterprise edition. This exists as an extension that is available [here](https://medium.com/@ConsenSys/solidity-integration-with-visual-studio-8bdab2ff8a74#.ko8g67ebl).
-Or you can just use **Ethereum Wallet** to Coding/Compile/Deploy/Interact with your first Smart Contract. There is the sample code of Contract storage.
 
-Create a new <datadir> folder in your system and deploy the nccugenesis.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
-
-![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_01.PNG)
-
-### Step 3 Launch
-As the geth_nccu_cs.sh, remember change --datadir "<your datadir>"
-
+There is the sample code of Contract storage.
 ```
-geth --maxpeers 25 --genesis nccugenesis.json --networkid 104971 --port 33333 --rpc --rpccorsdomain "*" --datadir "<your datadir>"
-```
-
-After launch the first geth, please launch the secend geth as console mode to create new account and mine some NCCUCoin.
-```
- geth attach
-```
-
-Creates a new account and prints the address. [Manage your accounts](https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts)
-On the console, use:
-```
-> personal.newAccount("<your password for this account>")
-```
-
-Once your geth instance start to synchronisation, you do all things right.
-```
-I0401 12:43:12.738071   10636 downloader.go:288] Block synchronisation started
-```
-
-### Details for NCCUCoin private chain network
-
-- Network Identity: **104971**
-- All parameters same as Frontier except:
-  - nccuinitGenesis.json (given below);
-- Genesis block hash: `ee3898a932f04edff6de8b1b0eff3606b10f29e5bb2bb72a82e133b9fdae7194`
-- Genesis head: `0x041eb9da8844a2d8b9b324d152d57cae91d15e907e1acab7d95d96414a64d50d`
-
-### Seed Nodes
-* "enode://115ebeacc211ff1007f3da0df5083c42b4ad763bbbbf90ece462ec596c336bd6b6edf753aae6f0287c93536d585ad01c71bb740c3e76b1b9e2c5c85631cad7e6@140.119.163.71:303033"
-* "enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333"
-* "enode://c0721fea224c2e6018ba75bc57463f4c07e6e33e663adb0efae901dde9f90a8d63b97c37b889cd5d2d3b04e3188bb1510aeb0e5e579c864a4c9f339901113868@140.119.163.70:33333"
-
-nccuinitGenesys.json
-```nccuinitGenesys.json
-{
-  "nonce": "0x0000000000000042",
-  "difficulty": "0x020000",
-  "mixhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-  "coinbase": "0x0000000000000000000000000000000000000000",
-  "timestamp": "0x00",
-  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-  "extraData": "NCCU Private Ethereum Genesis Block",
-  "gasLimit": "0x4c4b40"
+contract SimpleStorage {
+	uint storedData;
+	function set(uint newvalue) {
+		storedData = newvalue;
+		}
+	function get() constant returns (uint retVal) {
+		return storedData;
+		}
 }
 ```
 
-static-nodes.json
-```static-nodes.json
-[
-"enode://115ebeacc211ff1007f3da0df5083c42b4ad763bbbbf90ece462ec596c336bd6b6edf753aae6f0287c93536d585ad01c71bb740c3e76b1b9e2c5c85631cad7e6@140.119.163.71:303033"
-,"enode://61477080da895fb207556e60b24a8bb27adf22abd8dcaa4567f6bb395586e331fa6c43883d46ed4547e44f71bedb3b7d5974226b1ca9cb31982623336fe6ecfd@13.71.147.76:33333"
-,"enode://c0721fea224c2e6018ba75bc57463f4c07e6e33e663adb0efae901dde9f90a8d63b97c37b889cd5d2d3b04e3188bb1510aeb0e5e579c864a4c9f339901113868@140.119.163.70:33333"
-]
+You just start the **Ethereum Wallet** and execute the [Deploy New Contract] under the [Contracts] function, and copy SimpleStorage code above and past to [SOLIDITY CONTRACT SOURCE CODE] editor area. After past the code, pick up the contract under the [SELECT CONTRACT TO DEPLOY] function.
+
+![image](https://github.com/yugawa33/ethereum/blob/master/Wallet_01.PNG)
+![image](https://github.com/yugawa33/ethereum/blob/master/Wallet_02.PNG)
+![image](https://github.com/yugawa33/ethereum/blob/master/Create_Contract.png)
+
+Deploy
+
+After pick up the contract you want to deploy, and select the [Deploy] button to deploy.
+![image](https://github.com/yugawa33/ethereum/blob/master/Deploy_01.PNG)
+
+You must key in the password of the account which you want to deploy.
+![image](https://github.com/yugawa33/ethereum/blob/master/Deploy_02.PNG)
+
+Great! In the [LATEST TRANSACTIONS] of **Ethereum Wallet**, You will see your new born Smart Contract is ready for someone to confirm it (miner/deploy). Since we run the **Ethereum client** on private chain, there is no one miner will confir the transactions on this chain. So please start your miner to confirm this transaction (deploy the contract).
+![image](https://github.com/yugawa33/ethereum/blob/master/Deploy_03.PNG)
+
+After launch the first geth, please launch the secend geth as console mode to execute the miner function.
+```
+ geth attach
+```
+```
+>miner.start(8);
+```
+And stop the miner when the miner deploy your new contract to blockchain.
+```
+>miner.stop();
 ```
 
-### Getting NCCUCoin Ether
-Start the miner you and while you [mined](https://github.com/ethereum/go-ethereum/wiki/Mining) some block, You can get some NCCUCoin Ether.
+### Step 3 Interact with your new Smart Contract
 
-On the console, use:,
-```
->miner.start(8)
-```
-And stop the miner
-```
->miner.stop()
-```
+Now you can find the new Smart Contract display on the [Contracts] of the **Ethereum Wallet**. Open it and you will see the property of this Smart Contract will display in the left side and the right side with the function you can execute. With the SimpleStorage contract you can set a new value for this SimpleStorage can keep it. After set the new value and Execute it, you need provide the password with the execute account.
+![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_01.PNG)
+![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_02.PNG)
+
+Because this transaction set a new value to the SimpleStorage Contract, it also need a miner to verify this transaction. After stop the miner, You can find the value of SimpleStorage contrat is chagne as below.
+![image](https://github.com/yugawa33/ethereum/blob/master/Contract_Execute_03.PNG)
 
 Enjoy and have fun.
-Yogawa33
+Yogawa33 2016/05/29
