@@ -37,16 +37,20 @@ After launch the first instance of geth, You can also launch the second or more 
 
 
 ### Step 2 Setup
-Create a new <datadir> folder in your system and deploy the nccugenesis.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files.
+Create a new <datadir> folder in your system and deploy(copy) the nccugenesis.json(on the folder you launch geth) and static-nodes.json(on your datadir folder) files. Run the command as below for init:
+
+```
+ geth init nccugenesis.json
+```
 
 ### Step 3 Launch
 As the geth_nccu_cs.sh, remember change --datadir "<your datadir>"
 
 ```
-geth --maxpeers 25 --genesis nccugenesis.json --networkid 104971 --port 33333 --rpc --rpccorsdomain "*" --datadir "<your datadir>"
+geth --maxpeers 25 --networkid 104971 --port 33333 --rpc --rpccorsdomain "*" --datadir "<your datadir>"
 ```
 
-After launch the first geth, please launch the secend geth as console mode to create new account and mine some NCCUCoin.
+After launch the first geth, please launch the second geth as console mode to create new account and mine some NCCUCoin.
 ```
  geth attach
 ```
